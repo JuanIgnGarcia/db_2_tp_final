@@ -16,8 +16,9 @@ async def startup_db():
     get_client()
 
 @router.get("/databases", summary="List available databases")
-async def list_databases(db=Depends(get_db)):
-    dbs = await db.list_database_names()
+async def list_databases():
+    client = get_client()
+    dbs = await client.list_database_names()
     return {"databases": dbs}
 
 @router.post("/characters-database/init", summary="Initialize the mongo_db database and character collection")
