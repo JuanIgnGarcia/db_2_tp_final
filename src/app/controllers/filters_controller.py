@@ -66,12 +66,13 @@ async def stats_type_of_pj_magic_items(db=Depends(get_db)):
     query = [
         {"$unwind": "$Magic_items"},
         {"$group": {
-            "_id": {"Type_of_pj": "$Type_of_pj","Magic_items": "$Magic_items"},
+            "_id": {"Type_of_pj": "$Type_of_pj", "Magic_items": "$Magic_items"},
             "count": {"$sum": 1}
         }},
         {"$sort": {"count": -1}},
         {"$group": {
             "_id": "$_id.Type_of_pj",
+            "Magic_items": {"$first": "$_id.Magic_items"},
             "count": {"$first": "$count"}
         }},
         {"$sort": {"_id": 1}}

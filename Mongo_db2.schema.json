@@ -1,0 +1,206 @@
+{
+  "id": 711838,
+  "num_rows": 1000,
+  "file_format": "json",
+  "name": "Mongo_db2",
+  "array": true,
+  "columns": [
+    {
+      "name": "Player",
+      "null_percentage": 0,
+      "type": "Username",
+      "formula": null
+    },
+    {
+      "name": "Name",
+      "null_percentage": 0,
+      "type": "Full Name",
+      "formula": null
+    },
+    {
+      "name": "Race",
+      "null_percentage": 0,
+      "type": "Custom List",
+      "values": [
+        "Human",
+        "Elf",
+        "Dwarf",
+        "Halfling",
+        "Orc",
+        "Gnome",
+        "Tiefling",
+        "Dragonborn",
+        "Half-Elf",
+        "Half-Orc"
+      ],
+      "selectionStyle": "random",
+      "distribution": null,
+      "formula": null
+    },
+    {
+      "name": "Level",
+      "null_percentage": 0,
+      "type": "Number",
+      "min": 1,
+      "max": 20,
+      "decimals": 0,
+      "formula": null
+    },
+    {
+      "name": "Class",
+      "null_percentage": 0,
+      "type": "Custom List",
+      "values": [
+        "Barbarian",
+        "Bard",
+        "Cleric",
+        "Druid",
+        "Fighter",
+        "Monk",
+        "Paladin",
+        "Ranger",
+        "Rogue",
+        "Sorcerer",
+        "Warlock",
+        "Wizard"
+      ],
+      "selectionStyle": "random",
+      "distribution": null,
+      "formula": "[\"Barbarian\", \"Bard\", \"Cleric\", \"Druid\", \"Fighter\", \"Monk\", \"Paladin\", \"Ranger\", \"Rogue\", \"Sorcerer\", \"Warlock\", \"Wizard\"]\n  .sample(random(1,5))"
+    },
+    {
+      "name": "Subclass",
+      "null_percentage": 0,
+      "type": "Custom List",
+      "values": [
+        "[Berserker",
+        "College of Lore",
+        "Life Domain",
+        "Circle of the Moon",
+        "Battle Master",
+        "Way of the Open Hand",
+        "Oath of Devotion",
+        "Hunter",
+        "Arcane Trickster",
+        "Draconic Bloodline",
+        "The Fiend",
+        "School of Evocation]"
+      ],
+      "selectionStyle": "random",
+      "distribution": null,
+      "formula": "[\"Berserker\",\n \"College of Lore\",\n \"Life Domain\", \n \"Circle of the Moon\",\n \"Battle Master\",\n \"Way of the Open Hand\",\n \"Oath of Devotion, Hunter\",\n \"Arcane Trickster\",\n \"Draconic Bloodline\",\n \"The Fiend\",\n \"School of Evocation\"\n].sample(random(1,3))"
+    },
+    {
+      "name": "Type_of_pj",
+      "null_percentage": 0,
+      "type": "Custom List",
+      "values": [
+        "Explorer",
+        "Combat",
+        "Rol"
+      ],
+      "selectionStyle": "random",
+      "distribution": null,
+      "formula": null
+    },
+    {
+      "name": "Feats",
+      "null_percentage": 25,
+      "type": "Custom List",
+      "values": [
+        "Great Weapon Master",
+        "Sharpshooter",
+        "Lucky",
+        "Sentinel",
+        "Mage Slayer"
+      ],
+      "selectionStyle": "random",
+      "distribution": null,
+      "formula": "[\n \"Great Weapon Master\",\n \"Sharpshooter\",\n \"Lucky\",\n \"Sentinel\",\n \"Mage Slayer\"\n].sample(random(1,3))"
+    },
+    {
+      "name": "Spells",
+      "null_percentage": 15,
+      "type": "Custom List",
+      "values": [
+        "Fireball",
+        "Magic Missile",
+        "Cure Wounds",
+        "Lightning Bolt",
+        "Bless"
+      ],
+      "selectionStyle": "random",
+      "distribution": null,
+      "formula": "[\n \"Fireball\",\n \"Magic Missile\",\n \"Cure Wounds\",\n \"Lightning Bolt\",\n \"Bless\"\n].sample(random(0,2))"
+    },
+    {
+      "name": "Magic_items",
+      "null_percentage": 45,
+      "type": "Custom List",
+      "values": [
+        "Staff of Fire",
+        "Ring of Invisibility",
+        "Cloak of Elvenkind",
+        "Bag of Holding",
+        "Wand of Magic Missiles"
+      ],
+      "selectionStyle": "random",
+      "distribution": null,
+      "formula": "[\n \"Staff of Fire\",\n \"Ring of Invisibility\",\n \"Cloak of Elvenkind\",\n \"Bag of Holding\",\n \"Wand of Magic Missiles\"\n].sample(random(0,2))"
+    },
+    {
+      "name": "State",
+      "null_percentage": 0,
+      "type": "Custom List",
+      "values": [
+        "Alive",
+        "Dead",
+        "Abandon",
+        "Inactive",
+        "Retired"
+      ],
+      "selectionStyle": "random",
+      "distribution": null,
+      "formula": null
+    },
+    {
+      "name": "Played_sessions",
+      "null_percentage": 0,
+      "type": "Number",
+      "min": 1,
+      "max": 200,
+      "decimals": 0,
+      "formula": null
+    },
+    {
+      "name": "Reason_of_death",
+      "null_percentage": 0,
+      "type": "Custom List",
+      "values": [
+        "Slain by a dragon",
+        "Perished in a dungeon trap",
+        "Cursed by a powerful sorcerer",
+        "Fell in battle against a lich",
+        "Lost in the Abyss"
+      ],
+      "selectionStyle": "random",
+      "distribution": null,
+      "formula": "if field(\"State\") == \"Dead\" \n  [\"Slain by a dragon\", \"Perished in a dungeon trap\", \"Cursed by a powerful sorcerer\", \"Fell in battle against a lich\", \"Lost in the Abyss\"].sample \n\nend"
+    },
+    {
+      "name": "Reason_of_retirement",
+      "null_percentage": 0,
+      "type": "Custom List",
+      "values": [
+        "Defeated by a dragon",
+        "Retired to run a tavern",
+        "Lost in a dungeon",
+        "Became a hermit in the mountains",
+        "Joined a circus"
+      ],
+      "selectionStyle": "random",
+      "distribution": null,
+      "formula": "if field(\"State\") == \"Retired\" \n  [\"Defeated by a dragon\", \"Retired to run a tavern\", \"Became a hermit in the mountains\", \"Joined a circus\", \"Lost in a dungeon\"].sample \nend"
+    }
+  ]
+}
